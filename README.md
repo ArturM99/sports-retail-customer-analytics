@@ -130,6 +130,7 @@ sports-retail-customer-analytics/
 | Aggregated segment profiles (CSV) | [Download](results/cluster_summary.csv) | [Скачать](results/cluster_summary.ru.csv) |
 
 The two CSV files contain only the four aggregate profiles, reconstructed from the saved segmentation table at its displayed precision. They are not the original unrounded export.
+Download the PDF files to view the complete report and presentation, as GitHub's preview may not display all pages.
 
 ## Technology stack
 
