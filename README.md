@@ -137,7 +137,7 @@ Python · SQLite · pandas · NumPy · scikit-learn · SciPy · Matplotlib · Se
 
 ## Reproducibility and data privacy
 
-The original dataset contains confidential customer-level information and is not distributed. Raw and processed records, client identifiers, campaign membership lists, individual scores, target audience lists and serialized models are excluded. Individual-record previews and hidden rich notebook outputs have been removed from the public copies; only reviewed aggregate results and charts are retained. The English notebooks contain the original computational workflow with condensed English explanations; Russian category and product literals are retained when required by the original data matching logic.
+The original dataset contains confidential customer-level information and is not distributed. Raw and processed records, client identifiers, campaign membership lists, individual scores, target audience lists and serialized models are excluded. Individual-record previews and hidden rich notebook outputs have been removed from the public copies; only reviewed aggregate results and charts are retained. The English notebooks are full translations of the Russian public versions, preserving the cell structure, analytical explanations, conclusions, and computational logic. Russian category and product literals are retained where required for matching the original data.
 
 The saved results document the original analysis; the public copies have not been retrained on the original data. Some visualizations were recreated from saved aggregate results. This repository cannot be executed end to end without authorized access to the original data.
 
