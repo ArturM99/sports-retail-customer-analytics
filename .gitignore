@@ -1,0 +1,36 @@
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Python
+__pycache__/
+*.pyc
+
+# Confidential data
+data/
+*.db
+*.sqlite
+*.parquet
+personal_data.csv
+ids_first_company_*.txt
+
+# Trained models
+models/
+*.pkl
+*.joblib
+
+# Confidential predictions
+propensity_predictions.csv
+target_audience.csv
+
+# Virtual environments
+.venv/
+venv/
+.env
+
+# IDE
+.idea/
+.vscode/
+
+# System files
+.DS_Store
+Thumbs.db
