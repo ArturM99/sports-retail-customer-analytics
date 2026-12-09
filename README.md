@@ -12,6 +12,8 @@
 
 ## Project overview
 
+Final course project, accepted after instructor review (December 2026).
+
 This project explores the customer base of a sports retail business to support personalized marketing, customer retention, and data-driven campaign decisions. It combines data preparation, binary classification, RFM customer segmentation, statistical analysis of marketing campaigns, and purchase propensity modeling.
 
 The analysis covers **104,437 customers**, **780,113 purchase records**, and **59 days** of observations after data preparation. A purchase record represents a product entry, not necessarily a separate order.
@@ -66,10 +68,11 @@ Analyzed personalized discounts and a city-level advertising campaign using chan
 |---|---:|---:|
 | Personalized discounts — main window | +553.05 | [402.06, 704.03] |
 | Personalized discounts — alternative window | -102.34 | [-242.59, 37.92] |
+| Personalized discounts — alternative window excluding dt 16 | +567.61 | [429.12, 706.10] |
 | City-level promotion — first event | +158.42 | [88.91, 227.93] |
 | City-level promotion — second event | +148.03 | [93.81, 202.26] |
 
-Amounts are expressed in the original monetary units. The personalized-discount result is sensitive to the campaign dates. Both city-level windows show positive estimates, but customer-level confidence intervals do not account for city-level dependence. Randomization and parallel trends were not established, so these estimates should not be interpreted as proven causal effects or incremental profit.
+Amounts are expressed in the original monetary units. On dt 16, all 4,960 customers in the comparison group purchased an item. The share of discounted records was 31.68%, with no evidence of a mass purchase of a single product. Excluding dt 16 from the alternative window changes spending DiD from −102.34 to +567.61; all three scenarios are retained. The four-day pre-campaign comparison shows different group trends, so the observed increase cannot be attributed to the campaign with certainty. Both city-level windows show positive estimates, but customer-level confidence intervals do not account for city-level dependence.
 
 ### 5. Purchase propensity modeling
 
@@ -83,14 +86,25 @@ Developed a Logistic Regression model to rank customers by their propensity to p
 
 On the held-out test set, selecting the top 10% of the ranked customers identified **42.48%** of actual buyers, with a precision of **3.30%** and a lift of **4.25** relative to random selection.
 
-The final model ranked 9,182 eligible customers with city code 1188 and selected the top 919. Scores are used for ranking rather than as calibrated purchase probabilities. The selection size is an illustrative marketing scenario, not a financially optimized threshold. Model quality was evaluated across the overall customer base, not separately for the target city.
+A calibration curve on the test set shows that model scores overestimate purchase probabilities. Scores are used for ranking. Six audience sizes were compared:
+
+| Top share | Buyers identified | Precision | Recall | Lift |
+|---:|---:|---:|---:|---:|
+| 1% | 25 | 12.63% | 16.34% | 16.27 |
+| 5% | 55 | 5.58% | 35.95% | 7.19 |
+| 10% | 65 | 3.30% | 42.48% | 4.25 |
+| 15% | 73 | 2.47% | 47.71% | 3.18 |
+| 20% | 80 | 2.03% | 52.29% | 2.61 |
+| 30% | 98 | 1.66% | 64.05% | 2.13 |
+
+The final model ranked 9,182 eligible customers with city code 1188 and selected the top 919. The top 10% is a targeting scenario, not an economic optimum. Model quality was evaluated across the overall customer base, not separately for the target city.
 
 ## Business recommendations
 
 - Prioritize retention and loyalty programs for the most valuable customer segment.
 - Test reactivation offers for previously active customers and cross-selling for active, lower-spending customers.
 - Verify campaign dates, group assignment, and current customer locations before scaling advertising or discounts.
-- Use the propensity ranking to select customers for a controlled marketing experiment; evaluate incremental conversion and profit before expanding the campaign.
+- Use the propensity ranking to prioritize customers and compare audience coverage with marketing costs and additional profit.
 
 ## Repository structure
 
@@ -129,8 +143,9 @@ sports-retail-customer-analytics/
 | Presentation (PDF) | [View](reports/en/presentation.pdf) | [Презентация](reports/ru/presentation.pdf) |
 | Aggregated segment profiles (CSV) | [Download](results/cluster_summary.csv) | [Скачать](results/cluster_summary.ru.csv) |
 
-The two CSV files contain only the four aggregate profiles, reconstructed from the saved segmentation table at its displayed precision. They are not the original unrounded export.  
-Download the PDF files to view the complete report and presentation, as GitHub's preview may not display all pages.
+> **PDF viewing note:** GitHub’s built-in PDF preview may not display all pages. For the complete analytical report (10 pages) and presentation (14 slides), please download the PDF files using the **Download** button (or **Download raw file**) and open them locally.
+
+The two CSV files contain only the four aggregate profiles, reconstructed from the saved segmentation table at its displayed precision. They are not the original unrounded export.
 
 ## Technology stack
 
